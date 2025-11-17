@@ -1,0 +1,118 @@
+=================================================
+            Trace Event Information              
+=================================================
+  Total records                     :       4974
+  Locked Load/Store Operations      :        414
+  Load Operations                   :       1682
+  Loads - uncacheable               :          0
+  Loads - IO                        :          0
+  Loads - Miss                      :          0
+  Loads - no mapping                :          3
+  Load Fill Buffer Hit              :        783
+  Load L1D hit                      :        475
+  Load L2D hit                      :         10
+  Load LLC hit                      :        411
+  Load Local HITM                   :        173
+  Load Remote HITM                  :          0
+  Load Remote HIT                   :          0
+  Load Local DRAM                   :          0
+  Load Remote DRAM                  :          0
+  Load MESI State Exclusive         :          0
+  Load MESI State Shared            :          0
+  Load LLC Misses                   :          0
+  Load access blocked by data       :          0
+  Load access blocked by address    :          0
+  Load HIT Local Peer               :          0
+  Load HIT Remote Peer              :          0
+  LLC Misses to Local DRAM          :       -nan%
+  LLC Misses to Remote DRAM         :       -nan%
+  LLC Misses to Remote cache (HIT)  :       -nan%
+  LLC Misses to Remote cache (HITM) :       -nan%
+  Store Operations                  :       3292
+  Store - uncacheable               :          0
+  Store - no mapping                :          1
+  Store L1D Hit                     :       3181
+  Store L1D Miss                    :        110
+  Store No available memory level   :          0
+  No Page Map Rejects               :          0
+  Unable to parse data source       :          0
+
+=================================================
+    Global Shared Cache Line Event Information   
+=================================================
+  Total Shared Cache Lines          :          3
+  Load HITs on shared lines         :       1391
+  Fill Buffer Hits on shared lines  :        685
+  L1D hits on shared lines          :        386
+  L2D hits on shared lines          :          1
+  LLC hits on shared lines          :        319
+  Load hits on peer cache or nodes  :          0
+  Locked Access on shared lines     :        410
+  Blocked Access on shared lines    :          0
+  Store HITs on shared lines        :        657
+  Store L1D hits on shared lines    :        557
+  Store No available memory level   :          0
+  Total Merged records              :        830
+
+=================================================
+                 c2c details                     
+=================================================
+  Events                            : cpu/mem-loads,ldlat=30/P
+                                    : cpu/mem-stores/P
+  Cachelines sort on                : Total HITMs
+  Cacheline data grouping           : offset,iaddr
+
+=================================================
+           Shared Data Cache Line Table          
+=================================================
+#
+#        ----------- Cacheline ----------      Tot  ------- Load Hitm -------    Total    Total    Total  --------- Stores --------  ----- Core Load Hit -----  - LLC Load Hit --  - RMT Load Hit --  --- Load Dram ----
+# Index             Address  Node  PA cnt     Hitm    Total  LclHitm  RmtHitm  records    Loads   Stores    L1Hit   L1Miss      N/A       FB       L1       L2    LclHit  LclHitm    RmtHit  RmtHitm       Lcl       Rmt
+# .....  ..................  ....  ......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  .......  ........  .......  ........  .......  ........  ........
+#
+      0      0x560845b9f3c0     0    1314   86.71%      150      150        0     1844     1296      548      524       24        0      683      385        1        77      150         0        0         0         0
+      1      0x560845b9f380     0     172   12.72%       22       22        0      203       94      109       33       76        0        2        1        0        69       22         0        0         0         0
+      2      0x76f031a214c0     0       1    0.58%        1        1        0        1        1        0        0        0        0        0        0        0         0        1         0        0         0         0
+
+=================================================
+      Shared Cache Line Distribution Pareto      
+=================================================
+#
+#        ----- HITM -----  ------- Store Refs ------  --------- Data address ---------                      ---------- cycles ----------    Total       cpu                                     Shared                                 
+#   Num  RmtHitm  LclHitm   L1 Hit  L1 Miss      N/A              Offset  Node  PA cnt        Code address  rmt hitm  lcl hitm      load  records       cnt                          Symbol     Object                Source:Line  Node{cpu list}
+# .....  .......  .......  .......  .......  .......  ..................  ....  ......  ..................  ........  ........  ........  .......  ........  ..............................  .........  .........................  ....
+#
+  ----------------------------------------------------------------------
+      0        0      150      524       24        0      0x560845b9f3c0
+  ----------------------------------------------------------------------
+           0.00%    6.67%    2.10%   25.00%    0.00%                 0x0     0       1      0x560845b9b470         0       122        83       32         1  [.] thread_runner(void*)        a.out      thread_runner(void*)+816    0{2}
+           0.00%    7.33%    2.86%   25.00%    0.00%                 0x8     0       1      0x560845b9b470         0       131       109       39         1  [.] thread_runner(void*)        a.out      thread_runner(void*)+816    0{11}
+           0.00%    0.67%    0.00%    0.00%    0.00%                0x10     0       1      0x560845b9b2ca         0       174       196        2         1  [.] thread_runner(void*)        a.out      thread_runner(void*)+394    0{11}
+           0.00%    0.67%    2.67%    0.00%    0.00%                0x18     0       1      0x560845b9b47d         0       126        96      113        12  [.] thread_runner(void*)        a.out      thread_runner(void*)+829    0{0-11}
+           0.00%   11.33%   22.52%    0.00%    0.00%                0x20     0       1      0x76f031897f40         0       351       207      303        12  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:48     0{0-11}
+           0.00%   10.00%    0.00%    0.00%    0.00%                0x20     0       1      0x76f031891294         0       187       223       37        10  [.] __GI___lll_lock_wait        libc.so.6  lowlevellock.c:42           0{0-2,4-6,8-11}
+           0.00%    3.33%    6.49%    0.00%    0.00%                0x20     0       1      0x76f0318912a3         0       260       163      137        11  [.] __GI___lll_lock_wait        libc.so.6  lowlevellock.c:45           0{0-2,4-11}
+           0.00%    2.00%   45.23%    0.00%    0.00%                0x20     0       1      0x76f031899aa4         0       348       177      359        12  [.] pthread_mutex_unlock@@GLIB  libc.so.6  pthread_mutex_unlock.c:43   0{0-11}
+           0.00%   12.67%    0.00%    0.00%    0.00%                0x28     0       1      0x76f031897f4a         0       135        93      108        10  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:94     0{0-2,4-6,8-11}
+           0.00%    0.00%    1.53%   41.67%    0.00%                0x28     0       1      0x76f031897f5d         0         0         0       18         8  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:170    0{0-1,4-6,8,10-11}
+           0.00%    3.33%    0.19%    0.00%    0.00%                0x2c     0       1      0x76f031897f60         0       137       105      114        12  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:172    0{0-11}
+           0.00%    2.00%   16.41%    8.33%    0.00%                0x2c     0       1      0x76f031899a8c         0       141        84      164        12  [.] pthread_mutex_unlock@@GLIB  libc.so.6  pthread_mutex_unlock.c:65   0{0-11}
+           0.00%   36.00%    0.00%    0.00%    0.00%                0x30     0       1      0x76f031897ef4         0       122       103       99        12  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:80     0{0-11}
+           0.00%    4.00%    0.00%    0.00%    0.00%                0x30     0       1      0x76f031897f22         0       166       111      128        11  [.] pthread_mutex_lock@@GLIBC_  libc.so.6  pthread_mutex_lock.c:44     0{0-6,8-11}
+
+  ----------------------------------------------------------------------
+      1        0       22       33       76        0      0x560845b9f380
+  ----------------------------------------------------------------------
+           0.00%   13.64%   12.12%    3.95%    0.00%                 0x0     0       1      0x560845b9b470         0       153        72       19         1  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{4}
+           0.00%    9.09%   15.15%   18.42%    0.00%                 0x8     0       1      0x560845b9b470         0       111        89       30         2  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{3,8}
+           0.00%   31.82%   24.24%   18.42%    0.00%                0x10     0       1      0x560845b9b470         0       137       105       37         1  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{6}
+           0.00%   18.18%    9.09%   13.16%    0.00%                0x18     0       1      0x560845b9b470         0       137       117       29         1  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{10}
+           0.00%    9.09%    9.09%   26.32%    0.00%                0x20     0       1      0x560845b9b470         0       151        96       36         2  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{0,7}
+           0.00%    4.55%    6.06%    5.26%    0.00%                0x28     0       1      0x560845b9b470         0       136       119       14         2  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{0-1}
+           0.00%    9.09%   15.15%    7.89%    0.00%                0x30     0       1      0x560845b9b470         0       115        83       22         1  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{5}
+           0.00%    4.55%    9.09%    6.58%    0.00%                0x38     0       1      0x560845b9b470         0       139        90       15         1  [.] thread_runner(void*)  a.out  thread_runner(void*)+816   0{9}
+
+  ----------------------------------------------------------------------
+      2        0        1        0        0        0      0x76f031a214c0
+  ----------------------------------------------------------------------
+           0.00%  100.00%    0.00%    0.00%    0.00%                0x28     0       1      0x76f0318a50af         0       139         0        1         1  [.] malloc  libc.so.6  malloc.c:3294   0{0}

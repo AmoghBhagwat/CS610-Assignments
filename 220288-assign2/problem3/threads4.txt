@@ -1,0 +1,30 @@
+Pthread mutex: Time taken (us): 1602
+Filter lock: Time taken (us): 5782
+Bakery lock: Time taken (us): 4452
+Spin lock: Time taken (us): 2662
+Ticket lock: Time taken (us): 2788
+Array Q lock: Time taken (us): 2992
+Pthread mutex: Time taken (us): 1772
+Filter lock: Time taken (us): 6385
+Bakery lock: Time taken (us): 3440
+Spin lock: Time taken (us): 3231
+Ticket lock: Time taken (us): 2716
+Array Q lock: Time taken (us): 2880
+Pthread mutex: Time taken (us): 1096
+Filter lock: Time taken (us): 14230
+Bakery lock: Time taken (us): 10092
+Spin lock: Time taken (us): 1731
+Ticket lock: Time taken (us): 3368
+Array Q lock: Time taken (us): 3328
+Pthread mutex: Time taken (us): 1322
+Filter lock: Time taken (us): 6276
+Bakery lock: Time taken (us): 11204
+Spin lock: Time taken (us): 3348
+Ticket lock: Time taken (us): 2380
+Array Q lock: Time taken (us): 3440
+Pthread mutex: Time taken (us): 1537
+Filter lock: Time taken (us): 6291
+Bakery lock: Time taken (us): 3444
+Spin lock: Time taken (us): 1682
+Ticket lock: Time taken (us): 2316
+Array Q lock: Time taken (us): 2756

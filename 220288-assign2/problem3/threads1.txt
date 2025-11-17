@@ -1,0 +1,30 @@
+Pthread mutex: Time taken (us): 29
+Filter lock: Time taken (us): 4
+Bakery lock: Time taken (us): 44
+Spin lock: Time taken (us): 10
+Ticket lock: Time taken (us): 11
+Array Q lock: Time taken (us): 13
+Pthread mutex: Time taken (us): 25
+Filter lock: Time taken (us): 4
+Bakery lock: Time taken (us): 45
+Spin lock: Time taken (us): 16
+Ticket lock: Time taken (us): 19
+Array Q lock: Time taken (us): 16
+Pthread mutex: Time taken (us): 24
+Filter lock: Time taken (us): 4
+Bakery lock: Time taken (us): 46
+Spin lock: Time taken (us): 10
+Ticket lock: Time taken (us): 11
+Array Q lock: Time taken (us): 12
+Pthread mutex: Time taken (us): 28
+Filter lock: Time taken (us): 6
+Bakery lock: Time taken (us): 50
+Spin lock: Time taken (us): 10
+Ticket lock: Time taken (us): 11
+Array Q lock: Time taken (us): 16
+Pthread mutex: Time taken (us): 29
+Filter lock: Time taken (us): 4
+Bakery lock: Time taken (us): 48
+Spin lock: Time taken (us): 18
+Ticket lock: Time taken (us): 14
+Array Q lock: Time taken (us): 26
